@@ -7,42 +7,35 @@
 /* 1. Design Tokens & Custom Properties
    -------------------------------------------------------------------------- */
 :root {
-  /* Colors */
   --bg-cream: #FAF7F0;
-  --bg-cream-alt: #F1EBE0;
+  --bg-cream-alt: #F2ECE0;
   --surface-white: #FFFFFF;
   --navy: #14284B;
   --navy-deep: #0E1D38;
   --navy-light: #223E6F;
   --green: #246A4D;
   --green-dark: #1B523B;
-  --green-soft: #E4F0EA;
-  --gold-accent: #B6862C;
+  --green-soft: #E5EFEA;
+  --gold-accent: #9E7322;
 
   --text-ink: #1C2536;
   --text-muted: #4A5568;
   --text-on-dark: #F6F3EB;
   --text-on-dark-muted: #CBD5E1;
 
-  --border-warm: #DDD5C4;
-  --border-dark: rgba(250, 247, 240, 0.16);
+  --border-warm: #DAD2C0;
+  --border-dark: rgba(250, 247, 240, 0.2);
 
-  /* Typography */
   --font-heading: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Radii & Elevation */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --shadow-sm: 0 4px 14px rgba(20, 40, 75, 0.06);
-  --shadow-md: 0 12px 30px rgba(20, 40, 75, 0.09);
-  --shadow-lg: 0 20px 48px rgba(14, 29, 56, 0.14);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-subtle: 0 4px 16px rgba(20, 40, 75, 0.06);
+  --shadow-drawer: 0 14px 34px rgba(14, 29, 56, 0.14);
 
-  /* Layout & Motion */
-  --container-max: 1180px;
-  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-base: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  --container-max: 1160px;
+  --transition-fast: 180ms ease;
 }
 
 /* 2. Reset & Base Rules
@@ -65,7 +58,7 @@ body {
   font-family: var(--font-body);
   font-size: 1.03125rem;
   font-weight: 400;
-  line-height: 1.7;
+  line-height: 1.72;
   letter-spacing: 0.005em;
   word-spacing: 0.02em;
   color: var(--text-ink);
@@ -93,10 +86,9 @@ a {
 :focus-visible {
   outline: 3px solid var(--green);
   outline-offset: 3px;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
-/* Skip Link for Keyboard Accessibility */
 .skip-link {
   position: absolute;
   top: -100%;
@@ -129,24 +121,24 @@ h6 {
 h1 {
   font-family: var(--font-heading);
   font-optical-sizing: auto;
-  font-size: clamp(2.45rem, 4.6vw, 3.75rem);
+  font-size: clamp(2.5rem, 4.8vw, 3.9rem);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.025em;
-  word-spacing: 0.03em;
-  text-shadow: 0 2px 10px rgba(20, 40, 75, 0.09);
+  word-spacing: 0.02em;
+  text-shadow: 0 2px 10px rgba(20, 40, 75, 0.08);
   margin-bottom: 1.25rem;
 }
 
 h2 {
   font-family: var(--font-heading);
   font-optical-sizing: auto;
-  font-size: clamp(1.9rem, 3.1vw, 2.55rem);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
   font-weight: 600;
   line-height: 1.18;
   letter-spacing: -0.015em;
   word-spacing: 0.02em;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
   margin-bottom: 0.85rem;
 }
 
@@ -162,31 +154,31 @@ h3 {
 
 h4 {
   font-family: var(--font-body);
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-weight: 700;
-  line-height: 1.38;
+  line-height: 1.4;
   letter-spacing: 0.01em;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 
 h5 {
   font-family: var(--font-body);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: 0.06em;
-  word-spacing: 0.05em;
+  word-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--green);
+  color: var(--green-dark);
   margin-bottom: 0.35rem;
 }
 
 h6 {
   font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: 700;
   line-height: 1.45;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-muted);
   margin-bottom: 0.3rem;
@@ -204,7 +196,6 @@ p:last-child {
   margin-bottom: 0;
 }
 
-/* Text Links with deliberate text-decoration styling */
 .text-link {
   display: inline-block;
   font-weight: 600;
@@ -213,7 +204,7 @@ p:last-child {
   text-decoration-style: solid;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.28em;
-  text-decoration-color: rgba(36, 106, 77, 0.45);
+  text-decoration-color: rgba(36, 106, 77, 0.48);
   transition: color var(--transition-fast), text-decoration-color var(--transition-fast), text-underline-offset var(--transition-fast);
 }
 
@@ -232,7 +223,7 @@ p:last-child {
 }
 
 .section {
-  padding-block: clamp(3.75rem, 6.5vw, 5.75rem);
+  padding-block: clamp(3.75rem, 6.5vw, 5.5rem);
 }
 
 .section-alt {
@@ -252,58 +243,47 @@ p:last-child {
 }
 
 .section-lead {
-  font-size: clamp(1.04rem, 1.3vw, 1.15rem);
-  line-height: 1.68;
+  font-size: clamp(1.04rem, 1.3vw, 1.14rem);
+  line-height: 1.7;
   color: var(--text-muted);
 }
 
 .section-intro-light .section-title {
   color: var(--bg-cream);
-  text-shadow: 0 2px 14px rgba(7, 16, 33, 0.45);
+  text-shadow: 0 2px 12px rgba(7, 16, 33, 0.45);
 }
 
 .section-intro-light .section-lead {
   color: var(--text-on-dark-muted);
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0.72rem 1.5rem;
+  padding: 0.7rem 1.45rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
   text-decoration: none;
   border: 2px solid transparent;
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-.btn:active {
-  transform: translateY(0);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .btn-primary {
   background-color: var(--navy);
   color: var(--bg-cream);
   border-color: var(--navy);
-  box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover,
 .btn-primary:focus-visible {
   background-color: var(--navy-light);
   border-color: var(--navy-light);
-  box-shadow: var(--shadow-md);
 }
 
 .btn-outline {
@@ -316,7 +296,6 @@ p:last-child {
 .btn-outline:focus-visible {
   background-color: var(--green);
   color: var(--surface-white);
-  box-shadow: var(--shadow-sm);
 }
 
 .btn-outline-light {
@@ -336,14 +315,12 @@ p:last-child {
   background-color: var(--green);
   color: var(--surface-white);
   border-color: var(--green);
-  box-shadow: 0 4px 12px rgba(36, 106, 77, 0.22);
 }
 
 .btn-apply:hover,
 .btn-apply:focus-visible {
   background-color: var(--green-dark);
   border-color: var(--green-dark);
-  box-shadow: 0 8px 18px rgba(36, 106, 77, 0.28);
 }
 
 /* 5. Navigation Bar
@@ -352,8 +329,8 @@ p:last-child {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(250, 247, 240, 0.96);
-  backdrop-filter: blur(10px);
+  background-color: rgba(250, 247, 240, 0.97);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-warm);
 }
 
@@ -375,11 +352,6 @@ p:last-child {
 
 .brand-crest {
   flex-shrink: 0;
-  transition: transform var(--transition-fast);
-}
-
-.brand:hover .brand-crest {
-  transform: scale(1.04);
 }
 
 .brand-text {
@@ -397,10 +369,9 @@ p:last-child {
 }
 
 .brand-meta {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--green-dark);
 }
 
@@ -417,11 +388,10 @@ p:last-child {
 }
 
 .nav-link {
-  position: relative;
   padding-block: 0.4rem;
   font-size: 0.94rem;
   font-weight: 600;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.01em;
   color: var(--navy);
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
@@ -521,7 +491,7 @@ p:last-child {
   background-color: var(--surface-white);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-drawer);
 }
 
 .mobile-nav-list {
@@ -554,99 +524,49 @@ p:last-child {
 /* 6. Hero Section
    -------------------------------------------------------------------------- */
 .hero {
-  padding-top: clamp(2.75rem, 5vw, 4.5rem);
+  padding-top: clamp(3rem, 5.5vw, 4.75rem);
   padding-bottom: clamp(3.5rem, 6vw, 5.25rem);
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: 1.02fr 1fr;
   align-items: center;
   gap: clamp(2rem, 5vw, 4.25rem);
 }
 
-.hero-eyebrow {
-  display: inline-block;
-  margin-bottom: 0.9rem;
-  padding: 0.35rem 0.85rem;
-  background-color: var(--green-soft);
-  color: var(--green-dark);
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  word-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .hero-lead {
-  font-size: clamp(1.06rem, 1.35vw, 1.2rem);
-  line-height: 1.68;
+  font-size: clamp(1.06rem, 1.35vw, 1.18rem);
+  line-height: 1.7;
   color: var(--text-muted);
   max-width: 52ch;
-  margin-bottom: 1.85rem;
+  margin-bottom: 2rem;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
-  margin-bottom: 2.35rem;
-}
-
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin: 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border-warm);
-}
-
-.stat-item {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 0.2rem;
-}
-
-.stat-item dt {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.stat-item dd {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: 1.45rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--navy);
-  line-height: 1.2;
 }
 
 .hero-media {
   margin: 0;
-  padding: 0.75rem;
-  background-color: var(--surface-white);
-  border: 1px solid var(--border-warm);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
 }
 
 .hero-media img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: calc(var(--radius-lg) - 6px);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-warm);
+  box-shadow: var(--shadow-subtle);
 }
 
 .hero-caption {
-  padding: 0.85rem 0.45rem 0.25rem;
+  padding-top: 0.75rem;
   font-size: 0.88rem;
   line-height: 1.5;
   color: var(--text-muted);
-  font-style: italic;
 }
 
 /* 7. About Our School
@@ -654,48 +574,24 @@ p:last-child {
 .mission-vision-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem;
+  gap: clamp(1.75rem, 4vw, 3rem);
   margin-bottom: 3rem;
 }
 
-.statement-card {
-  padding: clamp(1.75rem, 3vw, 2.35rem);
-  background-color: var(--surface-white);
-  border: 1px solid var(--border-warm);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
-}
-
-.statement-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
+.statement-block {
+  padding-top: 1.35rem;
 }
 
 .statement-mission {
-  border-top: 4px solid var(--navy);
+  border-top: 3px solid var(--navy);
 }
 
 .statement-vision {
-  border-top: 4px solid var(--green);
-}
-
-.statement-badge {
-  display: inline-block;
-  margin-bottom: 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--green-dark);
-}
-
-.statement-mission .statement-badge {
-  color: var(--navy-light);
+  border-top: 3px solid var(--green);
 }
 
 .values-block {
-  padding-top: 2rem;
+  padding-top: 2.25rem;
   border-top: 1px solid var(--border-warm);
 }
 
@@ -706,35 +602,25 @@ p:last-child {
 .values-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 1.75rem;
 }
 
 .value-item {
-  padding: 1.4rem;
-  background-color: rgba(255, 255, 255, 0.72);
-  border: 1px solid var(--border-warm);
-  border-radius: var(--radius-md);
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.value-item:hover {
-  background-color: var(--surface-white);
-  border-color: var(--green);
+  padding-left: 1rem;
+  border-left: 2px solid var(--green);
 }
 
 .value-item h4 {
   color: var(--navy);
-  padding-left: 0.75rem;
-  border-left: 3px solid var(--green);
 }
 
 .value-item p {
   font-size: 0.94rem;
-  line-height: 1.62;
+  line-height: 1.64;
   color: var(--text-muted);
 }
 
-/* 8. Academic Programs & Admissions Banner
+/* 8. Academic Programs & Admissions Callout
    -------------------------------------------------------------------------- */
 .programs-grid {
   display: grid;
@@ -750,33 +636,30 @@ p:last-child {
   background-color: var(--surface-white);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
-}
-
-.program-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
+  transition: border-color var(--transition-fast);
 }
 
 .program-primary {
-  border-top: 5px solid var(--green);
+  border-top: 4px solid var(--green);
 }
 
 .program-middle {
-  border-top: 5px solid var(--navy);
+  border-top: 4px solid var(--navy);
 }
 
 .program-secondary {
-  border-top: 5px solid var(--gold-accent);
+  border-top: 4px solid var(--gold-accent);
+}
+
+.program-card:hover {
+  border-color: var(--navy);
 }
 
 .program-grade {
-  display: inline-block;
-  margin-bottom: 0.45rem;
-  font-size: 0.76rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--green-dark);
 }
@@ -786,13 +669,13 @@ p:last-child {
 }
 
 .program-secondary .program-grade {
-  color: #8A6118;
+  color: #7F5A14;
 }
 
 .program-card h4 {
-  margin-top: 0.75rem;
-  font-size: 0.88rem;
-  letter-spacing: 0.04em;
+  margin-top: 0.65rem;
+  font-size: 0.86rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--navy);
 }
@@ -800,12 +683,12 @@ p:last-child {
 .program-list {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  margin-bottom: 1.65rem;
+  gap: 0.45rem;
+  margin-bottom: 1.6rem;
   padding-left: 1.1rem;
   list-style: disc;
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   line-height: 1.55;
 }
 
@@ -814,42 +697,26 @@ p:last-child {
   align-self: flex-start;
 }
 
-/* Admissions Banner */
 .admissions-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 2rem;
-  padding: clamp(1.85rem, 3.5vw, 2.65rem);
-  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  padding: clamp(1.85rem, 3.5vw, 2.5rem);
+  background-color: var(--navy);
   color: var(--text-on-dark);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-md);
 }
 
 .admissions-copy {
   max-width: 58ch;
 }
 
-.admissions-tag {
-  display: inline-block;
-  margin-bottom: 0.6rem;
-  padding: 0.28rem 0.75rem;
-  background-color: rgba(250, 247, 240, 0.14);
-  border: 1px solid rgba(250, 247, 240, 0.24);
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: #CFE9DC;
-}
-
 .admissions-banner h3 {
   color: var(--bg-cream);
-  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
-  text-shadow: 0 1px 8px rgba(10, 24, 48, 0.35);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  text-shadow: 0 1px 8px rgba(7, 16, 33, 0.35);
 }
 
 .admissions-banner p {
@@ -866,44 +733,25 @@ p:last-child {
    -------------------------------------------------------------------------- */
 .pillars-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 3rem;
+  border-top: 1px solid var(--border-dark);
+  padding-top: 2.25rem;
 }
 
-.pillar-card {
-  padding: 1.75rem;
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--border-dark);
-  border-radius: var(--radius-md);
-  transition: background-color var(--transition-base), border-color var(--transition-base), transform var(--transition-base);
+.pillar-item {
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-dark);
 }
 
-.pillar-card:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(207, 233, 220, 0.45);
-  transform: translateY(-3px);
-}
-
-.pillar-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  margin-bottom: 1.15rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--green);
+.pillar-item h3 {
   color: var(--bg-cream);
+  font-size: 1.35rem;
 }
 
-.pillar-card h3 {
-  color: var(--bg-cream);
-  font-size: 1.28rem;
-}
-
-.pillar-card p {
-  font-size: 0.95rem;
-  line-height: 1.65;
+.pillar-item p {
+  font-size: 0.97rem;
+  line-height: 1.68;
   color: var(--text-on-dark-muted);
 }
 
@@ -912,34 +760,21 @@ p:last-child {
 .events-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.75rem;
+  gap: 2rem;
 }
 
 .event-card {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  padding: 1.75rem;
-  background-color: var(--surface-white);
-  border: 1px solid var(--border-warm);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
-}
-
-.event-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--green);
-}
-
-.event-date-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--border-warm);
+  padding-top: 1.35rem;
+  border-top: 2px solid var(--navy);
+}
+
+.event-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
 }
 
 .event-date {
@@ -947,8 +782,9 @@ p:last-child {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 64px;
-  padding: 0.55rem 0.75rem;
+  flex-shrink: 0;
+  min-width: 58px;
+  padding: 0.45rem 0.65rem;
   background-color: var(--navy);
   color: var(--bg-cream);
   border-radius: var(--radius-sm);
@@ -958,43 +794,32 @@ p:last-child {
 .event-month {
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #CFE9DC;
 }
 
 .event-day {
   font-family: var(--font-heading);
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-.event-category {
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background-color: var(--green-soft);
-  color: var(--green-dark);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.event-heading-group h3 {
+  margin-bottom: 0.25rem;
 }
 
-.event-body h3 {
-  margin-bottom: 0.4rem;
-}
-
-.event-body h4 {
+.event-heading-group h4 {
+  margin-bottom: 0;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--green-dark);
-  margin-bottom: 0.75rem;
 }
 
-.event-body p {
+.event-card p {
   font-size: 0.95rem;
-  line-height: 1.64;
+  line-height: 1.65;
   color: var(--text-muted);
 }
 
@@ -1012,7 +837,6 @@ p:last-child {
   background-color: var(--surface-white);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
 }
 
 .school-address {
@@ -1032,9 +856,9 @@ p:last-child {
 }
 
 .contact-label {
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
@@ -1047,12 +871,11 @@ p:last-child {
 }
 
 .contact-form-panel {
-  padding: clamp(1.75rem, 3vw, 2.35rem);
+  padding: clamp(1.75rem, 3vw, 2.25rem);
   background-color: var(--surface-white);
   border: 1px solid var(--border-warm);
   border-top: 4px solid var(--green);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
 }
 
 .contact-form-panel h4 {
@@ -1064,27 +887,26 @@ p:last-child {
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 1.1rem;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.42rem;
+  gap: 0.4rem;
 }
 
 .form-group label {
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--navy);
-  letter-spacing: 0.01em;
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
   width: 100%;
-  padding: 0.78rem 0.95rem;
+  padding: 0.75rem 0.9rem;
   font-family: var(--font-body);
   font-size: 0.96rem;
   line-height: 1.5;
@@ -1092,7 +914,7 @@ p:last-child {
   background-color: var(--bg-cream);
   border: 1.5px solid var(--border-warm);
   border-radius: var(--radius-sm);
-  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .form-group input:focus,
@@ -1101,7 +923,6 @@ p:last-child {
   outline: none;
   background-color: var(--surface-white);
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(36, 106, 77, 0.16);
 }
 
 .form-group input:user-invalid,
@@ -1112,7 +933,7 @@ p:last-child {
 
 .btn-submit {
   align-self: flex-start;
-  min-width: 180px;
+  min-width: 170px;
 }
 
 .form-note {
@@ -1123,7 +944,7 @@ p:last-child {
 /* 12. Footer
    -------------------------------------------------------------------------- */
 .site-footer {
-  padding-top: clamp(3rem, 5vw, 4.25rem);
+  padding-top: clamp(3rem, 5vw, 4rem);
   padding-bottom: 2rem;
   background-color: var(--navy-deep);
   color: var(--text-on-dark);
@@ -1133,15 +954,15 @@ p:last-child {
   display: grid;
   grid-template-columns: 1.45fr 1fr 1fr 1fr;
   gap: 2.25rem;
-  padding-bottom: 2.5rem;
+  padding-bottom: 2.25rem;
   border-bottom: 1px solid var(--border-dark);
 }
 
 .footer-school-name {
   display: block;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
   font-family: var(--font-heading);
-  font-size: 1.38rem;
+  font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--bg-cream);
@@ -1151,14 +972,14 @@ p:last-child {
   font-size: 0.94rem;
   line-height: 1.65;
   color: var(--text-on-dark-muted);
-  max-width: 36ch;
+  max-width: 34ch;
 }
 
 .footer-col h4 {
-  margin-bottom: 1rem;
+  margin-bottom: 0.95rem;
   font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #CFE9DC;
 }
@@ -1167,7 +988,7 @@ p:last-child {
 .footer-social {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
 .footer-links a,
@@ -1205,23 +1026,12 @@ p:last-child {
   margin: 0;
 }
 
-.footer-accreditation {
-  letter-spacing: 0.03em;
-}
-
 /* 13. Responsive Breakpoints (Tablet & Mobile)
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
   .values-grid,
-  .pillars-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .programs-grid,
-  .events-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
+  .events-grid,
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1269,8 +1079,7 @@ p:last-child {
   }
 
   .brand-meta {
-    font-size: 0.65rem;
-    letter-spacing: 0.06em;
+    font-size: 0.72rem;
   }
 
   .mission-vision-grid,
@@ -1280,11 +1089,6 @@ p:last-child {
   .events-grid,
   .footer-grid {
     grid-template-columns: 1fr;
-  }
-
-  .hero-stats {
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
   }
 
   .admissions-banner {
@@ -1297,7 +1101,6 @@ p:last-child {
   }
 }
 
-/* Respect user reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

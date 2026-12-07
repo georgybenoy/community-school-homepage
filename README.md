@@ -20,7 +20,7 @@ A responsive, semantic HTML5 and CSS3 homepage for **Oakridge Community School**
 - **About Our School**: School overview, side-by-side **Our Mission** and **Our Vision** cards, and four **Core School Values** (`Integrity`, `Curiosity`, `Belonging`, `Stewardship`).
 - **Academic Programs & Admissions**: Three program cards (`Primary Education`, `Middle School`, `Secondary Education`) with curriculum pillars plus an admissions callout banner.
 - **Why Choose Us**: Four feature pillars (`Experienced Teachers`, `Student-Centered Learning`, `Safe Learning Environment`, `Extracurricular Activities`) on a high-contrast navy band.
-- **Upcoming Events**: Three event cards with `<time>` date blocks, categories, schedules, and descriptions.
+- **Upcoming Events**: Three event cards with `<time>` date blocks, schedules, locations, and descriptions.
 - **Contact Section**: Campus `<address>`, email, phone, office hours, and an accessible HTML5 inquiry form.
 - **Footer**: School summary, quick navigation, program links, social links, and copyright notice.
 
